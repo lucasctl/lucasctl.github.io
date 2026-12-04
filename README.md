@@ -6,8 +6,8 @@ My personal website built with Hugo, featuring my blog posts and projects.
 
 - [Hugo](https://gohugo.io/) (v0.121.0) - Static site generator
 - [Hugo Bear Blog](https://github.com/janraasch/hugo-bearblog) - Hugo theme
-- GitHub Pages - Hosting
-- GitHub Actions - Automated deployment
+- [Coolify](https://coolify.io/) - Hosting (Docker image from `Dockerfile`, served by nginx)
+- GitHub Pages - Backup copy, built by GitHub Actions
 
 ## Local Development
 
@@ -65,7 +65,12 @@ The output will be in the `public/` directory.
 
 ## Deployment
 
-The site automatically deploys to GitHub Pages when changes are pushed to the `main` branch using GitHub Actions. The workflow is defined in `.github/workflows/hugo.yaml`.
+Every push to `main` deploys the site twice:
+
+- **lucasctl.com**: Coolify gets a webhook from GitHub, builds the `Dockerfile` (Hugo, then nginx) and swaps in the new container.
+- **lucasctl.github.io**: a backup copy, built by `.github/workflows/hugo.yaml` and published to GitHub Pages.
+
+Keep the Hugo version in the `Dockerfile` and in `HUGO_VERSION` in the workflow the same.
 
 ## License
 
