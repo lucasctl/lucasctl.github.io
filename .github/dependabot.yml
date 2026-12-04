@@ -6,3 +6,9 @@ updates:
       interval: "weekly"
     assignees:
       - "lucasctl"
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    assignees:
+      - "lucasctl"
