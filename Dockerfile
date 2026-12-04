@@ -1,7 +1,7 @@
 # ---------- Build stage ----------
 # Keep the Hugo version in sync with HUGO_VERSION in .github/workflows/hugo.yaml,
 # which builds the backup copy on GitHub Pages.
-FROM hugomods/hugo:exts-0.152.2 AS build
+FROM hugomods/hugo:exts-0.154.5 AS build
 
 WORKDIR /src
 COPY . .
